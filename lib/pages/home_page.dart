@@ -56,10 +56,10 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
       tween: _backgroundScale,
       curve: Curves.easeInOutCubicEmphasized,
       duration: Duration(seconds: 1),
-      builder: (_context, _scale, _child){
+      builder: (context, scale, child){
         return Transform.scale(
-          scale: _scale,
-          child: _child,
+          scale: scale,
+          child: child,
         );
       },
       child: Container(
@@ -82,8 +82,8 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
           height: _borderRadius,
           width: _borderRadius,
           decoration: BoxDecoration(color: Colors.purple[600], borderRadius: BorderRadius.circular(_borderRadius)),
-          child: Text("Bounce Button", style: TextStyle(color: Colors.white, fontSize: 20),),
           alignment: Alignment.center,
+          child: Text("Bounce Button", style: TextStyle(color: Colors.white, fontSize: 20),),
         ),
       )
     );
@@ -92,10 +92,10 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
   Widget _starIcon() {
     return AnimatedBuilder(
       animation: _starIconAnimation!.view,
-      builder: (_context, _child) {
+      builder: (context, child) {
         return Transform.rotate(
           angle: _starIconAnimation!.value * 2 * pi,
-          child: _child,
+          child: child,
         );
       },
       child: Icon(
